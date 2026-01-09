@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  /* 背景色 */
+  --bg-dark: #0a0a0f;
+  --bg-darker: #050508;
+
+  /* 卡片稀有度顏色 */
+  --card-n: #e2e8f0;
+  --card-r: #3b82f6;
+  --card-sr: #a855f7;
+  --card-ssr-start: #fbbf24;
+  --card-ssr-mid: #f59e0b;
+  --card-ssr-end: #fbbf24;
+
+  /* 光暈效果 */
+  --glow-n: rgba(226, 232, 240, 0.2);
+  --glow-r: rgba(59, 130, 246, 0.4);
+  --glow-sr: rgba(168, 85, 247, 0.5);
+  --glow-ssr: rgba(251, 191, 36, 0.6);
+
+  /* 強調色 */
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+
+  /* 文字顏色 */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* 字體 */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 自定義滾動條 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* 卡片漸變背景（用於 SSR 卡片） */
+.card-ssr-gradient {
+  background: linear-gradient(135deg, var(--card-ssr-start), var(--card-ssr-mid), var(--card-ssr-end));
+}
+
+/* 光暈效果 */
+.glow-n {
+  box-shadow: 0 0 20px var(--glow-n);
+}
+
+.glow-r {
+  box-shadow: 0 0 25px var(--glow-r);
+}
+
+.glow-sr {
+  box-shadow: 0 0 30px var(--glow-sr);
+}
+
+.glow-ssr {
+  box-shadow: 0 0 40px var(--glow-ssr);
+}
+
+/* 按鈕動畫 */
+.btn-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* 粒子動畫容器 */
+.particle-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
